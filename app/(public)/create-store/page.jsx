@@ -20,7 +20,7 @@ export default function CreateStore() {
   const [isEditingPhone, setIsEditingPhone] = useState(false);
   const [loading, setLoading] = useState(true);
   const [CalleSelected, setCalleSelected] = useState("");
-  const [message] = useState("Se completo la carga de tu tienda, esta en proceso de revision por nuestro equipo, te notificaremos una vez que se apruebe tu tienda o si es necesario realizar algun cambio")
+  const [message] = useState("Se completo la carga de tu tienda, te enviamos un mail para que verifiques tu identidad, te notificaremos si es necesario cambiar algun dato de tu tienda.")
   const router = useRouter();
 
   const returnimageText1 = (valor) => {
