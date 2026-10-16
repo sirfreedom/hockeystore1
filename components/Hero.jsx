@@ -32,7 +32,7 @@ const Hero = () => {
             <div key={'div2' + index} className='p-3.5 sm:p-11'>
                 <div key={'div3' + index} className='inline-flex items-center gap-2 bg-green-300 text-green-600 pr-3 p-1 rounded-full text-[10px] sm:text-xs'>
                     <span key={'span1' + index} className='bg-green-600 px-2 py-0.5 max-sm:ml-1 rounded-full text-white text-[10px]'>
-                        Siempre sumando productos.
+                        Siempre sumando productos..
                     </span>
 
                     <ChevronRightIcon className='group-hover:ml-1.5 transition-all' size={12} />
