@@ -36,7 +36,7 @@ const Hero = () => {
             <div key={'div2' + index} className='z-10 max-w-[55%] sm:max-w-[60%]'>
                 <div key={'div3' + index} className='inline-flex items-center gap-2 bg-[#82EFA7] text-[#047835] pr-3 p-1 rounded-full text-xs font-medium mb-6'>
                     <span key={'span1' + index} className='bg-[#009E43] px-3 py-1 rounded-full text-white text-xs'>
-                        Siempre sumando productos ->
+                        Siempre sumando productos..
                     </span>
                     <ChevronRightIcon className='group-hover:translate-x-1 transition-transform' size={14} />
                 </div>
@@ -92,8 +92,7 @@ const Hero = () => {
 
     </div>
 
-</div>                
-
+</div>
                 <CategoriesMarquee key={'cat1'} />
 
             </div>
