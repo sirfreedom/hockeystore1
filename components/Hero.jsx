@@ -23,7 +23,7 @@ const Hero = () => {
     return (
         <>
             <div className='mx-6 hidden sm:block' >
-                
+
                 <div className='flex max-xl:flex-col gap-8 max-w-7xl mx-auto my-10'>
 
                     {HeadSlide?.filter(item => item.orden === 0).map((item, index) => (
@@ -32,7 +32,7 @@ const Hero = () => {
                             <div key={'div2' + index} className='p-5 sm:p-16'>
                                 <div key={'div3' + index} className='inline-flex items-center gap-3 bg-green-300 text-green-600 pr-4 p-1 rounded-full text-xs sm:text-sm'>
                                     <span key={'span1' + index} className='bg-green-600 px-3 py-1 max-sm:ml-1 rounded-full text-white text-xs'>
-                                        Siempre sumando productos
+                                        Siempre sumando productos.
                                     </span>
 
                                     <ChevronRightIcon className='group-hover:ml-2 transition-all' size={16} />
@@ -42,6 +42,7 @@ const Hero = () => {
                                 </h2>
                             </div>
 
+                            {/* SE HAN AJUSTADO LAS CLASES sm:max-w-md Y bottom-20 AQUÍ */}
                             <Image
                                 key={'img1' + index}
                                 src={item?.imgtext}
@@ -49,7 +50,7 @@ const Hero = () => {
                                 alt={item?.descriptiontext}
                                 width={1500}
                                 height={1500}
-                                className='sm:absolute bottom-25 right-0 md:right-0 w-full sm:max-w-lg'
+                                className='sm:absolute bottom-20 right-0 md:right-0 w-full sm:max-w-md'
                             />
                         </div>
 
@@ -84,7 +85,7 @@ const Hero = () => {
                 </div>
 
                 <CategoriesMarquee key={'cat1'} />
-                
+
             </div>
 
 
