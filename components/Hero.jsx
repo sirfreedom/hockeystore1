@@ -25,76 +25,71 @@ const Hero = () => {
             <div className='mx-6 hidden sm:block' >
 
                 
-<div className='grid grid-cols-1 xl:grid-cols-12 gap-4 max-w-6xl mx-auto my-8 items-stretch'>
+                <div className='flex max-xl:flex-col gap-8 max-w-7xl mx-auto my-10'>
 
-    {/* Tarjeta Principal Izquierda (Ocupa 8 columnas) */}
-    {HeadSlide?.filter(item => item.orden === 0).map((item, index) => (
+                    {HeadSlide?.filter(item => item.orden === 0).map((item, index) => (
 
-        <div key={'div1' + index} className='xl:col-span-8 relative flex flex-col justify-between bg-[#B2F5CA] rounded-[2rem] p-8 sm:p-10 overflow-hidden min-h-[340px] group'>
-            
-            {/* Contenido Izquierda */}
-            <div key={'div2' + index} className='z-10 max-w-[55%] sm:max-w-[60%]'>
-                <div key={'div3' + index} className='inline-flex items-center gap-2 bg-[#82EFA7] text-[#047835] pr-3 p-1 rounded-full text-xs font-medium mb-6'>
-                    <span key={'span1' + index} className='bg-[#009E43] px-3 py-1 rounded-full text-white text-xs'>
-                        Siempre sumando productos..
-                    </span>
-                    <ChevronRightIcon className='group-hover:translate-x-1 transition-transform' size={14} />
-                </div>
+                        <div key={'div1' + index} className='relative flex-1 flex flex-col bg-green-200 rounded-3xl xl:min-h-100 group'>
+                            <div key={'div2' + index} className='p-5 sm:p-16'>
+                                <div key={'div3' + index} className='inline-flex items-center gap-3 bg-green-300 text-green-600 pr-4 p-1 rounded-full text-xs sm:text-sm'>
+                                    <span key={'span1' + index} className='bg-green-600 px-3 py-1 max-sm:ml-1 rounded-full text-white text-xs'>
+                                        Siempre sumando productos
+                                    </span>
 
-                <h2 key={'h2' + index} className='text-2xl sm:text-3xl lg:text-[36px] leading-[1.18] font-semibold text-[#3D7858] tracking-tight'>
-                    {item.descriptiontext}
-                </h2>
-            </div>
+                                    <ChevronRightIcon className='group-hover:ml-2 transition-all' size={16} />
+                                </div>
+                                <h2 key={'h2' + index} className='text-3xl sm:text-5xl leading-[1.2] my-3 font-medium bg-gradient-to-r from-slate-600 to-[#A0FF74] bg-clip-text text-transparent max-w-xs  sm:max-w-md'>
+                                    {item.descriptiontext}
+                                </h2>
+                            </div>
 
-            {/* Imagen Principal (Pegada al borde inferior y centrada hacia la derecha) */}
-            <Image
-                key={'img1' + index}
-                src={item?.imgtext}
-                id={item?.id}
-                alt={item?.descriptiontext}
-                width={1000}
-                height={1000}
-                className='absolute bottom-0 right-[5%] sm:right-[10%] w-[45%] max-w-[320px] h-auto object-contain pointer-events-none'
-            />
-        </div>
+                            <Image
+                                key={'img1' + index}
+                                src={item?.imgtext}
+                                id={item?.id}
+                                alt={item?.descriptiontext}
+                                width={1500}
+                                height={1500}
+                                className='sm:absolute bottom-25 right-0 md:right-0 w-full sm:max-w-lg'
+                            />
+                        </div>
 
-    ))}
+                    ))}
 
-    {/* Columna Derecha (Ocupa 4 columnas) */}
-    <div key={'div11'} className='xl:col-span-4 flex flex-col gap-4 h-full'>
+                    <div key={'div11'} className='flex flex-col md:flex-row xl:flex-col gap-5 w-full xl:max-w-sm text-sm text-slate-600'>
 
-        {HeadSlide?.filter(item => item.orden !== 0).map((item, index) => (
-            <div key={'div12' + index} className='flex-1 flex items-center justify-between bg-[#C2DCFF] rounded-[1.75rem] p-6 px-7 relative overflow-hidden group min-h-[160px]'>
-                
-                {/* Texto e Enlace */}
-                <div className='flex flex-col justify-between h-full z-10 max-w-[55%]'>
-                    <p key={'p1' + index} className='text-xl sm:text-2xl font-semibold text-[#2D4362] leading-tight'>
-                        {item?.descriptiontext}
-                    </p>
+                        {HeadSlide?.filter(item => item.orden !== 0).map((item, index) => (
+                            <div key={'div12' + index} className={'flex-1 flex items-center justify-between w-full ' + 'bg-blue-200' + ' rounded-3xl p-6 px-8 group'}>
+                                <div>
+                                    <p href='/shop' key={'p1' + index} className='text-3xl font-medium bg-gradient-to-r from-slate-800 to-[#FFAD51] bg-clip-text text-transparent max-w-40'>
+                                        {item?.descriptiontext}
+                                    </p>
+                                    <p href='/shop' key={'p2' + index} className='flex items-center gap-1 mt-4'>
+                                        <Link href="/shop" className="hover:text-blue-500 whitespace-nowrap">
+                                            Mira mas...
+                                            <ArrowRightIcon className='group-hover:ml-2 transition-all' size={18} />
+                                        </Link>
+                                    </p>
+                                </div>
+                                <img key={'img2' + index}
+                                    id={item.id}
+                                    className='w-35'
+                                    src={item?.imgtext}
+                                />
+                            </div>
 
-                    <div key={'p2' + index} className='mt-3'>
-                        <Link href="/shop" className="text-[#3A5375] hover:text-blue-700 text-xs sm:text-sm flex flex-col items-start gap-1 font-normal">
-                            <span>Mira mas...</span>
-                            <ArrowRightIcon className='group-hover:translate-x-1 transition-transform' size={15} />
-                        </Link>
+                        ))}
+
                     </div>
+
                 </div>
-
-                {/* Imagen Derecha */}
-                <img key={'img2' + index}
-                    id={item.id}
-                    className='w-[38%] max-w-[130px] h-auto object-contain absolute right-4 bottom-3'
-                    src={item?.imgtext}
-                    alt=""
-                />
-            </div>
-        ))}
-
-    </div>
-
-</div>
+                
+                
+                
                 <CategoriesMarquee key={'cat1'} />
 
+
+                
             </div>
 
 
