@@ -134,7 +134,7 @@ function ShopContent() {
                             <Link href={`/product/${encriptarId(product.id)}`} className='group max-xl:mx-auto'>
                               <div className="flex items-center gap-4">
                                 <div className="h-12 w-12 flex-shrink-0">
-                                  <Image
+                                  <Image loading="lazy"
                                     width={48}
                                     height={48}
                                     className='h-full w-full object-cover rounded-lg border border-slate-200 shadow-sm'

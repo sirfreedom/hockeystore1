@@ -24,9 +24,6 @@ const Hero = () => {
         <>
             <div className='mx-6 hidden sm:block' >
                 
-
-
-
   <div className='flex max-xl:flex-col gap-8 max-w-7xl mx-auto my-5'>
 
     {HeadSlide?.filter(item => item.orden === 0).map((item, index) => (
@@ -44,7 +41,7 @@ const Hero = () => {
                 </h2>
             </div>
 
-            <Image
+            <Image loading="lazy"
                 key={'img1' + index}
                 src={item?.imgtext}
                 id={item?.id}
@@ -73,7 +70,7 @@ const Hero = () => {
                         </Link>
                     </p>
                 </div>
-                <img key={'img2' + index}
+                <img key={'img2' + index} loading="lazy"
                     id={item.id}
                     className='w-35'
                     src={item?.imgtext}

@@ -32,7 +32,7 @@ const Donation = () => {
 
             {/* Contenedor de la imagen QR */}
             <div className="relative group cursor-pointer" onClick={() => setSelectedQR(tier.qrImage)}>
-              <img
+              <img loading="lazy"
                 src={tier.qrImage}
                 alt={`QR Donación ${tier.amount}`}
                 className="w-48 h-48 object-cover rounded-lg border bg-white p-2 shadow-sm"
@@ -65,7 +65,7 @@ const Donation = () => {
           rel="noopener noreferrer"
           aria-label="Invitame un café en cafecito.app"
         >
-          <img
+          <img loading="lazy"
             src="https://cdn.cafecito.app/imgs/buttons/button_3.png"
             srcSet="https://cdn.cafecito.app/imgs/buttons/button_3.png 1x, https://cdn.cafecito.app/imgs/buttons/button_3_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_3_3.75x.png 3.75x"
             alt="Invitame un café en cafecito.app"

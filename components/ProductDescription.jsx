@@ -36,7 +36,7 @@ const ProductDescription = ({ productstore,Rates }) => {
                     {Rates?.map((item,index) => (
                         <div key={index} className="flex gap-5 mb-10">
                             
-                            <Image src={item?.userimgtext} alt="imagen del username" className="size-10 rounded-full" width={100} height={100} />
+                            <Image loading="lazy" src={item?.userimgtext} alt="imagen del username" className="size-10 rounded-full" width={100} height={100} />
 
                             <div>
                                 <div className="flex items-center">
@@ -59,7 +59,7 @@ const ProductDescription = ({ productstore,Rates }) => {
 
             {/* Store Page */}
             <div className="flex gap-3 mt-14">
-                <Image src={productstore?.logoimgtext} alt="" className="size-11 rounded-full ring ring-slate-400" width={100} height={100} />
+                <Image loading="lazy" src={productstore?.logoimgtext} alt="" className="size-11 rounded-full ring ring-slate-400" width={100} height={100} />
                 <div>
                     <p className="font-medium text-slate-600">Product by {productstore?.username}</p>
                     <Link href={`/shop/${productstore?.username}`} className="flex items-center gap-1.5 text-green-500"> view store <ArrowRight size={14} /></Link>

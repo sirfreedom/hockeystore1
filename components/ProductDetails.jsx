@@ -78,7 +78,7 @@ const ProductDetails = ({ productstore, images }) => {
 
                         {images.map((image, index) => (
                             <div id='btnImage' key={index} onClick={() => btnImage_OnClick(image)} className="bg-slate-100 flex items-center justify-center size-26 rounded-lg group cursor-pointer">
-                                <img src={image?.imgtext} className="group-hover:scale-103 group-active:scale-95 transition" alt="Imagen del producto" width={45} height={45} />
+                                <img loading="lazy" src={image?.imgtext} className="group-hover:scale-103 group-active:scale-95 transition" alt="Imagen del producto" width={45} height={45} />
                             </div>
                         ))}
 
@@ -86,7 +86,7 @@ const ProductDetails = ({ productstore, images }) => {
 
                     <div className="flex justify-center items-center h-100 sm:size-113 bg-slate-100 rounded-lg ">
                         {mainImage && (
-                            <Image src={mainImage} alt="Imagen principal del producto" width={250} height={250} />
+                            <Image loading="lazy" src={mainImage} alt="Imagen principal del producto" width={250} height={250} />
                         )}
                     </div>
 
