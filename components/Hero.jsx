@@ -23,7 +23,6 @@ const Hero = () => {
     return (
         <>
             <div className='mx-6 hidden sm:block' >
-
                 
                 <div className='flex max-xl:flex-col gap-8 max-w-7xl mx-auto my-10'>
 

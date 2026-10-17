@@ -170,15 +170,15 @@ return data;
 }
 
 
-export const Delete = async (IdProductStore,Token) =>
+export const Delete = async (IdProductStore,IduserDataStore,Token) =>
 {
 let data;
 let tempdata;
 let url = 'api/ProductStore/Delete';
-let param = [{ "IdProductStore": IdProductStore } ];
+let param = { "Id": IdProductStore, "IduserDataStore": IduserDataStore } ;
 try 
 {
-    tempdata = await Fill(url,param,'DELETE',Token,'P');
+    tempdata = await Fill(url,param,'DELETE',Token,'B');
     data = await tempdata;
 }
 catch(ex)

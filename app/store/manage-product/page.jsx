@@ -143,12 +143,13 @@ export default function StoreManageProducts() {
       return;
     }
 
-    Delete(IdProduct, Token).then(data => {
+    Delete(IdProduct, UserData.iduserdatastore,Token).then(data => {
 
       if (data?.status === 202) {
         setProducts(prevProducts => prevProducts.filter(product => product.id !== IdProduct));
         toast.success('Producto eliminado correctamente', 3000);
         setIdProduct(0);
+        setShowConfirmModal(false);
         return;
       }
 
