@@ -1,6 +1,8 @@
-const BASEURL = 'https://hockeystore.somee.com/'; //produccion
-//const BASEURL = 'https://localhost:5000/'; //desarrollo
+//const BASEURL = 'https://hockeystore.somee.com/'; //produccion
+const BASEURL = 'https://localhost:5000/'; //desarrollo
 //const BASEURL = 'http://localhost:8080/'; //Docker
+
+
 export const MASTERTOKEN = 'KNj5WcPJ9n9TShJRxNVt2znWa+GBs7ci9X4lW0XPTSBcN6GrSAuqa1hlDeeg/Rh7';
 export const IDAPP = 1;
 
@@ -65,7 +67,7 @@ export const Fill = async (Url, lParam, Method, Token, SenderType) => {
       )
     {
       data = response;
-      const tempdata = { data: [], status: response.status };
+      tempdata = { data: [], status: response.status };
       data = tempdata;
     }
 

@@ -14,7 +14,7 @@ import { IDAPP } from '@/Api/BaseHelper';
 export default function CreateStore() {
 
   const [alreadySubmitted, setAlreadySubmitted] = useState(false);
-  const [IsBlockButton,setIsBlockButton] = useState(false);
+  const [IsBlockButton, setIsBlockButton] = useState(false);
   const [showAddressModal, setShowAddressModal] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [isEditingPhone, setIsEditingPhone] = useState(false);
@@ -49,6 +49,7 @@ export default function CreateStore() {
     logoimgtext: '',
     email: '',
     contact: '',
+    codigopais: '549',
     lat: 0,
     long: 0
   });
@@ -56,12 +57,13 @@ export default function CreateStore() {
   const onChangeHandler = (e) => {
     const { name, value } = e.target;
 
-    if (name === "contact") {
+    if (name === "contact" || name === "codigopais") {
       const onlyNumbers = value?.replace(/\D/g, "");
       setStoreInfo({ ...storeInfo, [name]: onlyNumbers });
     } else {
       setStoreInfo({ ...storeInfo, [name]: value });
     }
+
   };
 
   const Update = (name, value) => {
@@ -112,7 +114,7 @@ export default function CreateStore() {
 
     setIsBlockButton(true);
 
-    Insert(storeInfo.nombre, storeInfo.apellido, storeInfo.pass, storeInfo.username, storeInfo.descriptiontext, storeInfo.provincia, storeInfo.calle, storeInfo.logoimgtext, storeInfo.email, storeInfo.contact, storeInfo.lat, storeInfo.long).then(data => {
+    Insert(storeInfo.nombre, storeInfo.apellido, storeInfo.pass, storeInfo.username, storeInfo.descriptiontext, storeInfo.provincia, storeInfo.calle, storeInfo.logoimgtext, storeInfo.email, storeInfo.contact, storeInfo.codigopais, storeInfo.lat, storeInfo.long).then(data => {
 
       if (data?.status === 201) {
         setAlreadySubmitted(true);
@@ -163,8 +165,8 @@ export default function CreateStore() {
         return;
       }
 
-      if (storeInfo.contact.length < 10) {
-        toast.error('El telefono debe tener 10 numeros', { duration: 2000 });
+      if (storeInfo.contact.length < 9) {
+        toast.error('El telefono debe tener al menos 9 numeros', { duration: 2000 });
         return;
       }
 
@@ -292,9 +294,29 @@ export default function CreateStore() {
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1">
-                    <Phone size={14} /> Teléfono
+                    <Phone size={14} /> Codigo Pais - Teléfono
                   </label>
+
                   <div className="flex gap-3">
+
+                    <input
+                      id="txtcodigopais"
+                      key="txtcodigopais"
+                      maxLength={5}
+                      required
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      name="codigopais"
+                      value={storeInfo.codigopais}
+                      onChange={onChangeHandler}
+                      disabled={!isEditingPhone}
+                      className={`w-32 border rounded-lg px-3 py-2.5 text-slate-600 font-medium focus:outline-none transition-colors ${isEditingPhone
+                          ? 'bg-white border-blue-500 focus:border-blue-600'
+                          : 'bg-slate-50 border-slate-200 cursor-not-allowed opacity-80'
+                        }`}
+                    />
+
                     <input
                       id="txtcontact"
                       key="txtcontact"
@@ -302,6 +324,7 @@ export default function CreateStore() {
                       required
                       type="tel"
                       name="contact"
+                      placeholder="112229999"
                       pattern="[0-9]{10}"
                       value={storeInfo.contact}
                       onChange={onChangeHandler}

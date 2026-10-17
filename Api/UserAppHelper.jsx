@@ -2,7 +2,7 @@ import { Fill } from '@/Api/BaseHelper';
 import { MASTERTOKEN } from '@/Api/BaseHelper';
 import { IDAPP } from '@/Api/BaseHelper';
 
-export const Insert = async (nombre,apellido,pass,username,descriptiontext,provincia,calle,logoimgtext,email,contact,lat,long) => {
+export const Insert = async (nombre,apellido,pass,username,descriptiontext,provincia,calle,logoimgtext,email,contact,codigopais,lat,long) => {
     let data;
     let url = 'Account/Insert';
     const method = 'POST';
@@ -20,6 +20,7 @@ export const Insert = async (nombre,apellido,pass,username,descriptiontext,provi
         "logoimgtext": logoimgtext,
         "email": email,
         "contact": contact,
+        "codigopais":codigopais,
         "latitud": lat,
         "longitud": long
     };

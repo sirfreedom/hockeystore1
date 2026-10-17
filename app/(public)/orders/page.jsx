@@ -292,12 +292,12 @@ export default function Orders() {
                                                     </div>
                                                     <p className="text-slate-600 text-xs flex items-center gap-1 truncate">
                                                         <Phone className="w-3.5 h-3.5 text-slate-400" />
-                                                        Telefono: {order?.contact}
+                                                        Telefono: {order?.codigopais + '-' + order?.contact}
                                                     </p>
                                                     <p className="text-slate-600 text-xs flex items-center gap-1 truncate">
                                                         <Handshake className="w-3.5 h-3.5 text-slate-400" />
                                                         <a
-                                                            href={`https://wa.me/${'+549' + order?.contact}`}
+                                                            href={`https://wa.me/${'+' + order?.codigopais + order?.contact}`}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className="text-green-600 hover:underline"

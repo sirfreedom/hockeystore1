@@ -65,7 +65,7 @@ const Donation = () => {
           rel="noopener noreferrer"
           aria-label="Invitame un café en cafecito.app"
         >
-          <img loading="lazy"
+          <img 
             src="https://cdn.cafecito.app/imgs/buttons/button_3.png"
             srcSet="https://cdn.cafecito.app/imgs/buttons/button_3.png 1x, https://cdn.cafecito.app/imgs/buttons/button_3_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_3_3.75x.png 3.75x"
             alt="Invitame un café en cafecito.app"

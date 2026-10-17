@@ -32,6 +32,7 @@ const StoreEdit = () => {
         description: '',
         calle: '',
         contact: '',
+        codigopais: '',
         provincia: '',
         latitud: '',
         longitud: ''
@@ -160,7 +161,7 @@ const StoreEdit = () => {
     const handleChange = (e) => {
         const { name, value } = e.target;
 
-        if (name === "contact") {
+        if (name === "contact" || name === "codigopais") {
             // Reemplaza instantáneamente cualquier carácter que NO sea un número por un vacío
             const onlyNumbers = value.replace(/\D/g, "");
             setUserEdit({ ...UserEdit, [name]: onlyNumbers });
@@ -183,6 +184,7 @@ const StoreEdit = () => {
                     descriptiontext: data.descriptiontext || '',
                     calle: data.calle || '',
                     contact: data.contact || '',
+                    codigopais: data.codigopais || '',
                     latitud: data.latitud,
                     longitud: data.longitud
                 });
@@ -207,13 +209,14 @@ const StoreEdit = () => {
             UserEdit.descriptiontext,
             UserEdit.calle,
             UserEdit.provincia,
+            UserEdit.codigopais,
             UserEdit.latitud,
             UserEdit.longitud,
             Token
         ).then(data => {
 
             if (data?.status === 202) {
-                toast.success('Guardado ok, Se Actualizara en tu proximo inicio de sesion', {duration: 8000});
+                toast.success('Guardado ok, Se Actualizara en tu proximo inicio de sesion', { duration: 8000 });
                 router.push('/store');
             }
 
@@ -391,9 +394,29 @@ const StoreEdit = () => {
                                     <Phone size={14} /> Teléfono
                                 </label>
                                 <div className="flex gap-3">
+
+                                    <input
+                                        id="txtcodigopais"
+                                        key="txtcodigopais"
+                                        maxLength={5}
+                                        required
+                                        type="text"
+                                        inputMode="numeric"
+                                        pattern="[0-9]*"
+                                        name="codigopais"
+                                        value={UserEdit.codigopais}
+                                        onChange={(e) => Update('codigopais', (e.target.value))}
+                                        disabled={!isEditingPhone}
+                                        className={`w-32 border rounded-lg px-3 py-2.5 text-slate-600 font-medium focus:outline-none transition-colors ${isEditingPhone
+                                            ? 'bg-white border-blue-500 focus:border-blue-600'
+                                            : 'bg-slate-50 border-slate-200 cursor-not-allowed opacity-80'
+                                            }`}
+                                    />
+
                                     <input
                                         id="txtcontact"
                                         key="txtcontact"
+                                        inputMode="numeric"
                                         maxLength={10}
                                         required
                                         type="tel"
