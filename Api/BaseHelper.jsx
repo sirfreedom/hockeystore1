@@ -1,5 +1,5 @@
-//const BASEURL = 'https://hockeystore.somee.com/'; //produccion
-const BASEURL = 'https://localhost:5000/'; //desarrollo
+const BASEURL = 'https://hockeystore.somee.com/'; //produccion
+//const BASEURL = 'https://localhost:5000/'; //desarrollo
 //const BASEURL = 'http://localhost:8080/'; //Docker
 
 
