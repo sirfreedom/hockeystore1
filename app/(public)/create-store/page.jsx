@@ -67,7 +67,7 @@ export default function CreateStore() {
   };
 
   const Update = (name, value) => {
-    if (name === "contact") {
+    if (name === "contact" || name === "codigopais" )  {
       const onlyNumbers = value.replace(/\D/g, "");
       setStoreInfo({ ...storeInfo, [name]: onlyNumbers });
     } else {
@@ -349,6 +349,7 @@ export default function CreateStore() {
                   </div>
                   <p className="mt-1.5 text-xs text-slate-400 font-medium italic pl-1">
                     * Sin código de país, solo código de ciudad y número ej: 1152224444
+                    * para Argentina es 549 
                   </p>
                 </div>
 

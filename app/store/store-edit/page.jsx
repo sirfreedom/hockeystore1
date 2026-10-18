@@ -139,6 +139,7 @@ const StoreEdit = () => {
         Update('provincia', valor.provincia);
         Update('latitud', valor.lat);
         Update('longitud', valor.long);
+        setUserEdit({ ...UserEdit, provincia: valor.provincia, calle: valor.calle, lat: valor.lat, long: valor.long });
     };
 
     const handlerLocation = () => {
@@ -148,7 +149,7 @@ const StoreEdit = () => {
 
     const Update = (name, value) => {
 
-        if (name === "contact") {
+        if (name === "contact" || name === "codigopais")  {
             // Reemplaza instantáneamente cualquier carácter que NO sea un número por un vacío
             const onlyNumbers = value.replace(/\D/g, "");
             setUserEdit({ ...UserEdit, [name]: onlyNumbers });
