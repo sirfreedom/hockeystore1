@@ -38,9 +38,9 @@ export default function StoreAddProduct() {
         if (name === "price" )  {
             // Reemplaza instantáneamente cualquier carácter que NO sea un número por un vacío
             const onlyNumbers = value.replace(/\D/g, "");
-            setProductInfo({ ...UserEdit, [name]: onlyNumbers });
+            setProductInfo({ ...productInfo, [name]: onlyNumbers });
         } else {
-            setProductInfo({ ...UserEdit, [name]: value });
+            setProductInfo({ ...productInfo, [name]: value });
         }
     }
 
