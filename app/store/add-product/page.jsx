@@ -33,8 +33,15 @@ export default function StoreAddProduct() {
         imgtext4: ""
     })
 
-    const onChangeHandler = (name, value) => {
-        setProductInfo({ ...productInfo, [name]: value });
+    const onChangeHandler = (name, value) => 
+    {
+        if (name === "price" )  {
+            // Reemplaza instantáneamente cualquier carácter que NO sea un número por un vacío
+            const onlyNumbers = value.replace(/\D/g, "");
+            setProductInfo({ ...UserEdit, [name]: onlyNumbers });
+        } else {
+            setProductInfo({ ...UserEdit, [name]: value });
+        }
     }
 
     const returnimageText1 = (valor) => {
@@ -142,7 +149,13 @@ export default function StoreAddProduct() {
                         <div className="flex gap-5 mb-6">
                             <label htmlFor="price" className="flex flex-col gap-2 flex-1">
                                 Precio ($)
-                                <input type="number" key="txtPrice" id="txtPrice" min="1000" onChange={e => onChangeHandler('price', e.target.value)} value={productInfo.price} placeholder="0" className="w-full p-2 px-4 outline-none border border-slate-200 rounded" required />
+                                <input type="number" 
+                                key="txtPrice" 
+                                id="txtPrice" 
+                                min="1000" 
+                                inputMode="numeric"
+                                pattern="[0-9]*"
+                                onChange={e => onChangeHandler('price', e.target.value)} value={productInfo.price} placeholder="0" className="w-full p-2 px-4 outline-none border border-slate-200 rounded" required />
                             </label>
 
                             <label htmlFor="quantity" className="flex flex-col gap-2 flex-1">
