@@ -23,7 +23,7 @@ export default function StoreAddProduct() {
         idcategory: 0,
         productname: "",
         descriptiontext: "",
-        price: "",
+        price: 0,
         quantity: 1,
         isnew: false,
         youtubelink: "",
@@ -35,9 +35,10 @@ export default function StoreAddProduct() {
 
     const onChangeHandler = (name, value) => 
     {
+        var onlyNumbers = 0;
         if (name === "price" )  {
-            // Reemplaza instantáneamente cualquier carácter que NO sea un número por un vacío
-            const onlyNumbers = value.replace(/\D/g, "");
+            onlyNumbers = value.replace(/\D/g, "");
+            onlyNumbers = onlyNumbers.replace('-','')
             setProductInfo({ ...productInfo, [name]: onlyNumbers });
         } else {
             setProductInfo({ ...productInfo, [name]: value });
@@ -73,9 +74,17 @@ export default function StoreAddProduct() {
             return;
         }
 
-        Insert(productInfo?.idcategory, productInfo?.productname,
-            productInfo.iduserdatastore, productInfo.descriptiontext, productInfo.isnew, productInfo.price, productInfo.quantity,
-            productInfo.youtubelink, productInfo.imgtext1, productInfo.imgtext2, productInfo.imgtext3,
+        Insert(productInfo?.idcategory, 
+            productInfo?.productname,
+            productInfo.iduserdatastore, 
+            productInfo.descriptiontext, 
+            productInfo.isnew, 
+            productInfo.price, 
+            productInfo.quantity,
+            productInfo.youtubelink, 
+            productInfo.imgtext1, 
+            productInfo.imgtext2, 
+            productInfo.imgtext3,
             productInfo.imgtext4, Token).then(data => {
 
                 if (data?.status === 201) {
