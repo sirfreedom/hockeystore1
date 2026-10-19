@@ -51,6 +51,10 @@ const Navbar = () => {
         router.push('/create-store');
     };
 
+    const handleRegisterMobile = () => {
+        router.push('/create-storemobile');
+    };
+
     const handlerLogin = () => {
         router.push('/login');
     };
@@ -234,6 +238,9 @@ const Navbar = () => {
                         <div className="sm:hidden">
                             <button className="px-7 py-1.5 bg-indigo-500 hover:bg-indigo-600 text-sm transition text-white rounded-full" onClick={handlerLogin}>
                                 Login
+                            </button>
+                            <button className="px-7 py-1.5 bg-indigo-500 hover:bg-indigo-600 text-sm transition text-white rounded-full" onClick={handleRegisterMobile}>
+                                Registrate
                             </button>
                         </div>
                     ) : (

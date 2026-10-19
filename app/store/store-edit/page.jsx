@@ -133,7 +133,7 @@ const StoreEdit = () => {
         }
 
     };
-
+ 
     const getDireccion = (valor) => {
         Update('calle', valor.calle);
         Update('provincia', valor.provincia);
