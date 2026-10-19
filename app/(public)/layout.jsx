@@ -1,6 +1,7 @@
 import Banner from "@/components/Banner";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import GoogleTagManager from '@/components/GoogleTagManager';
 
 export default function PublicLayout({ children }) {
   const layoutStyles = {
@@ -24,6 +25,7 @@ export default function PublicLayout({ children }) {
       <header>
         <Banner />
         <Navbar />
+        <GoogleTagManager />
       </header>
 
       {/* Sección principal para el contenido variable */}
