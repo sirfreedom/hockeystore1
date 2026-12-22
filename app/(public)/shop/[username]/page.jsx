@@ -94,7 +94,7 @@ export default function StoreShop() {
                             </div>
                             <div className="text-center md:text-left">
                                 <h2 className="text-3xl font-semibold text-slate-800">
-                                    {UserShop?.nombre} - {UserShop?.apellido}
+                                    {UserShop?.username}
                                 </h2>
                                 <h3>
                                     <UserStatus isVerified={UserShop?.validuser} ></UserStatus>

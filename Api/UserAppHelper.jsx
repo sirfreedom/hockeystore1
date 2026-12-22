@@ -46,6 +46,7 @@ try
 {
     tempdata = await Fill(url,param,'POST',MASTERTOKEN,'B');
     data = tempdata;
+    console.log(data);
 }
 catch(ex)
 {

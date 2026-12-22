@@ -144,6 +144,9 @@ const Navbar = () => {
                                     <Link href="/store/decline-SellOrders" className="block px-4 py-2 hover:bg-slate-100 whitespace-nowrap">
                                         Mis Ventas rechazadas
                                     </Link>
+                                    <Link href={`/shop/${user?.username ?? ''}`} className="block px-4 py-2 hover:bg-slate-100 whitespace-nowrap">
+                                        Mi Store
+                                    </Link>
                                 </div>
                             </div>
                         )}
@@ -223,6 +226,8 @@ const Navbar = () => {
                                     <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100 rounded-full border border-slate-200 text-xs font-semibold text-slate-700">
                                         <span className="size-6 rounded-full bg-green-400 animate-pulse"></span>
                                         <span>{user?.username || "Usuario"}</span>
+
+                                        
                                     </div>
 
                                     <button key='btnLogout' onClick={handleLogout} id='btnLogout' className="px-6 py-2 bg-indigo-500 hover:bg-indigo-600 transition text-white rounded-full whitespace-nowrap">

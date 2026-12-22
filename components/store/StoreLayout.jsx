@@ -5,13 +5,15 @@ import SellerSidebar from "@/components/store/StoreSidebar";
 import HomeLayout from "@/components/Navbar";
 import { getKey } from "@/Api/BaseHelper";
 import UserLogin from "@/components/UserLogin";
-//import { useRouter } from "next/navigation";
+
+
 
 const StoreLayout = ({ children }) => {
 
     const [isLogin, setIsLogin] = useState(false);
     const [loading, setLoading] = useState(true);
     const [storeInfo, setStoreInfo] = useState();
+    
 
     const fetchIsSeller = async () => {
 

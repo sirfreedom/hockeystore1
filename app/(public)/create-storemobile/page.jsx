@@ -6,7 +6,7 @@ import { useState } from "react"
 const createstoremobile = () => {
 
 const router = useRouter();
-const [message] = useState("Por ahora la pagina no esta preparada para que te registres en modo Celular. te invito a que lo hagas mediante una computadora. mil gracias. ")
+const [message] = useState("Por ahora... La REGISTRACION, debe hacerse por una computadora por cuestiones de seguridad y demas datos. el resto podes vender y comprar por el CELULAR")
 
 
   const Home = () => {

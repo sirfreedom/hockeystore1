@@ -24,15 +24,6 @@ export default function MobileMenu() {
     };
 
 
-    const handleRegister = () => {
-        clearUser();
-        CleanOrder();
-        clearCart();
-        localStorage.clear();
-        router.push('/create-storemobile');
-    };
-
-
   return (
     /* Barra superior sin desplegar en FONDO BLANCO */
     <header className="bg-white text-slate-800 p-4 relative border-b border-slate-200">

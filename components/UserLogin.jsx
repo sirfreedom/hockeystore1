@@ -53,7 +53,7 @@ const UserLogin = () => {
 
                 CleanOrder();
 
-                toast.success('Login Ok.', { duration: 1000 });
+                toast.success('Login Ok.', { duration: 3000 });
 
                 setKey('username', data.username);
                 setKey('nombre', data.nombre);

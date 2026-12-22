@@ -1,5 +1,7 @@
 'use client'
 import { usePathname } from "next/navigation";
+import useUserStore from '@/lib/features/user/useUserStore';
+
 import { 
   HomeIcon, 
   LayoutListIcon, 
@@ -9,8 +11,10 @@ import {
   ListX, 
   NotebookText, 
   User, 
+  Store,
   UserRoundPen 
 } from "lucide-react";
+
 import Link from "next/link";
 import { getKey } from "@/Api/BaseHelper";
 import CheckLogin from "@/components/CheckLogin";
@@ -19,6 +23,7 @@ const StoreSidebar = () => {
   const pathname = usePathname();
   const LogoImg = getKey('logoimgtext');
   const UserName = getKey('username');
+  const { user, clearUser, checkAuth, isAuthenticated, isUserValid } = useUserStore();
 
   // Estructura organizada por secciones para mayor claridad visual
   const sidebarGroups = [
@@ -28,6 +33,7 @@ const StoreSidebar = () => {
         { name: 'Dashboard', href: '/store', icon: HomeIcon },
         { name: 'Modificar Perfil', href: '/store/store-edit', icon: User },
         { name: 'Cambiar Foto Perfil', href: '/store/store-photo', icon: UserRoundPen },
+        { name: 'Tu Store', href: `/shop/${user.username}` , icon: Store }
       ]
     },
     {
@@ -35,7 +41,7 @@ const StoreSidebar = () => {
       links: [
         { name: 'Agregar Producto', href: '/store/add-product', icon: SquarePlusIcon },
         { name: 'Editar Producto', href: '/store/manage-product', icon: SquarePenIcon },
-        { name: 'Responder Preguntas', href: '/store/manager-comment', icon: NotebookText },
+        { name: 'Responder Preguntas', href: '/store/manager-comment', icon: NotebookText }
       ]
     },
     {
@@ -44,7 +50,7 @@ const StoreSidebar = () => {
         { name: 'Tus Ventas', href: '/store/Sell-products', icon: LayoutListIcon },
         { name: 'Tus Compras', href: '/store/orders', icon: Truck },
         { name: 'Ventas Rechazadas', href: '/store/decline-SellOrders', icon: ListX },
-        { name: 'Compras Rechazadas', href: '/store/decline-BuyOrders', icon: ListX },
+        { name: 'Compras Rechazadas', href: '/store/decline-BuyOrders', icon: ListX }
       ]
     }
   ];
