@@ -7,6 +7,37 @@ const YoutubeModal = ({ setShowModal, seleccion, link }) => {
         seleccion(false);
     }
 
+    function toYouTubeEmbedUrl(param) {
+
+        try {
+            const url = new URL(param.trim());
+            const host = url.hostname.replace(/^www\./, "");
+
+            // Evitar la portada o rutas sin video
+            if (host === "youtube.com" && url.pathname === "/") return null;
+
+            let videoId = null;
+
+            if (host === "youtu.be") {
+                videoId = url.pathname.split("/").filter(Boolean)[0];
+            } else if (host === "youtube.com" || host === "m.youtube.com") {
+                if (url.pathname === "/watch") {
+                    videoId = url.searchParams.get("v");
+                } else if (url.pathname.startsWith("/embed/")) {
+                    videoId = url.pathname.split("/")[2];
+                } else if (url.pathname.startsWith("/shorts/")) {
+                    videoId = url.pathname.split("/")[2];
+                }
+            }
+
+            if (!videoId || videoId.length !== 11) return null;
+            return `https://www.youtube.com/embed/${encodeURIComponent(videoId)}`;
+        } catch {
+            return null;
+        }
+    }
+
+
     return (
         <>
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -15,13 +46,23 @@ const YoutubeModal = ({ setShowModal, seleccion, link }) => {
 
                     {/* Contenedor del Video con aspecto 16:9 responsivo */}
                     <div className="w-full aspect-video rounded-lg overflow-hidden bg-black shadow-inner">
-                        <iframe
-                            className="w-full h-full"
-                            src={link.replace("watch?v=", "embed/")}
-                            title="YouTube Video"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowFullScreen
-                        ></iframe>
+
+                <iframe 
+                width="560" 
+                height="315" 
+                src={toYouTubeEmbedUrl(link)} 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; 
+                autoplay; 
+                clipboard-write; 
+                encrypted-media; 
+                gyroscope; 
+                picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+
+                </iframe>
+
                     </div>
 
                     {/* Acciones */}

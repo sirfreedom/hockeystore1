@@ -139,6 +139,7 @@ const ProductDetails = ({ productstore, images }) => {
                         </div>
                     )}
 
+
                     <div className="flex items-end gap-5 mt-10">
                         {
                             (
